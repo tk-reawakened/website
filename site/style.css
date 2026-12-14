@@ -268,3 +268,5 @@ main.wrap { flex: 1; padding-block: clamp(2rem, 5vw, 4.25rem); }
   .hero, .feature-panel { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { max-inline-size: 19ch; }
 }
+.play-demo { display: inline-flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.badge { padding: 0.05rem 0.5rem; border: 1px solid currentColor; border-radius: 999px; font-size: 0.78em; font-weight: 600; letter-spacing: 0.02em; }
