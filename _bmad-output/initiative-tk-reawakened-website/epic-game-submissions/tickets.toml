@@ -32,3 +32,26 @@ description = "Document how a maintainer updates a build, handles broken links o
 verify = "Walk one game from submission to publication to update. Preserve its public URL and topic on promotion, then exercise removal and rollback with the fixture so visitors see a valid catalogue in each state."
 after = [2]
 risk = "medium"
+
+[[entry]]
+id = 4
+tracker_id = "#39"
+remote = "https://github.com/tk-reawakened/website/issues/39"
+type = "story"
+title = "Link the home page to the playable BASIC DEMO!"
+description = "Add a Play the Demo button marked Early preview to the home page that opens https://demo.tk-reawakened.com as a plain link. Replace the trial-host Village Demo link on the preview pages with the new address and say plainly that the demo needs a keyboard. The playable build and its address belong to tk-reawakened/rpgtoolkit-reawakened#5162."
+verify = "The button works by keyboard and at a phone-sized width and opens the live demo in the same window. The preview pages no longer link to the trial host. The page says the demo is an early preview, needs a keyboard, and that saves may stop working while the game is in development. Phones and tablets are described as untested until they are tested."
+after = []
+risk = "low"
+
+[[entry]]
+id = 5
+tracker_id = "#40"
+remote = "https://github.com/tk-reawakened/website/issues/40"
+type = "spike"
+title = "Investigate ludotheque as the game-running site"
+description = "Decide whether the ludotheque game repository should become the source for a games site, probably at games.tk-reawakened.com, once releases begin. Look at what it holds, whether to reuse the demo's range-serving Worker, start screen and release pipeline, how games are listed and launched from this site, per-game source, rights and credit, saves across games on one origin, hosting limits and the licence rules."
+verify = "A short written recommendation gives a go or no-go, a proposed shape and follow-up issues for any work."
+after = []
+hitl = true
+risk = "low"

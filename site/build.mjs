@@ -9,7 +9,7 @@ const gamesRepo = 'https://github.com/tk-reawakened/ludotheque';
 const revision = '82c90b2da9590da7813417d22a6e0ff7173875cb';
 const example = product + '/tree/' + revision + '/docs/spec/examples/game';
 const exampleNotes = product + '/blob/' + revision + '/docs/spec/examples/README.md';
-const runner = 'https://tkr-hosting-spike-2709.pages.dev/packages/runner-web/app/?package=games/authored-example.tpk&amp;mode=whole';
+const demo = 'https://demo.tk-reawakened.com/';
 const downloads = product + '/releases';
 
 const navigation = [
@@ -25,12 +25,12 @@ const guides = [
   {
     slug: 'first-game',
     title: 'Your first game',
-    summary: 'Play the Village Demo and explore the map, tiles and scripts that make it work.',
+    summary: 'Play BASIC DEMO! and explore the example project’s map, tiles and scripts.',
     keywords: 'getting started beginner board movement',
     body: `<p>TK Reawakened is still in development. This preview lets you explore an example; the game editor and a full first-game tutorial are not available yet.</p>
-      <h2>Play the Village Demo</h2>
-      <p>The demo currently needs a keyboard. On a computer, open it, press <kbd>Space</kbd> at the welcome screen, then use the arrow keys to explore the board.</p>
-      <p><a class="button primary" href="/games/village/">Open the Village Demo</a></p>
+      <h2>Play BASIC DEMO!</h2>
+      <p>The demo is an early preview and needs a keyboard. On a computer, open it, click or press a key at the start screen, choose <strong>New Game</strong>, then use the arrow keys to explore. It may change or break, and saves may stop working while the game is in development.</p>
+      <p><a class="button primary" href="/games/basic-demo/">Open BASIC DEMO!</a></p>
       <h2>Look inside the project</h2>
       <ol>
         <li>Open <a href="${example}">the example project on GitHub</a>. <code>Main/example.gam</code> identifies the game and points to its project files.</li>
@@ -145,9 +145,11 @@ const pages = new Map([
         <p>TK Reawakened is an open-source project bringing classic RPG Toolkit games back to life and building a place for new adventures.</p>
         <p>Our website and toolkit are in development. Come back soon to see what we’re making.</p>
         <div class="actions">
-          <a class="button primary" href="${product}">Follow the project on GitHub</a>
+          <a class="button primary play-demo" href="${demo}">Play the Demo <span class="badge">Early preview</span></a>
+          <a class="button secondary" href="${product}">Follow the project on GitHub</a>
           <a class="button secondary" href="${discussions}">Join the discussion</a>
         </div>
+        <p class="status-note">BASIC DEMO! opens full-window in your browser, with sound. It needs a keyboard. Early preview: it may change or break, and saves may stop working while the game is in development.</p>
       </div>
       <figure class="hero-stage frame">
         <img src="/assets/hero-village.jpg" alt="Pixel-art village with timber houses and a stone road" width="541" height="279" fetchpriority="high">
@@ -164,7 +166,7 @@ const pages = new Map([
         <h1>Build &amp; play classic 16-bit RPGs.</h1>
         <p>TK Reawakened is an open-source project in development, working to bring classic RPG Toolkit games back to life and help you create new adventures.</p>
         <div class="actions">
-          <a class="button primary" href="/games/village/">Try the Village Demo</a>
+          <a class="button primary" href="/games/basic-demo/">Play BASIC DEMO!</a>
           <a class="button secondary" href="/download/">Downloads &amp; status</a>
         </div>
         <p class="status-note">No installer or game editor released yet · <a href="${product}">Follow development on GitHub</a></p>
@@ -176,7 +178,7 @@ const pages = new Map([
       </figure>
     </section>
     <div class="shelves">
-      ${card('Play &amp; discover', 'Try the Village Demo and explore games from the original RPG Toolkit community.', '/games/', 'Browse games')}
+      ${card('Play &amp; discover', 'Play BASIC DEMO! and explore games from the original RPG Toolkit community.', '/games/', 'Browse games')}
       ${card('The Vault', 'Open the example project and see how its maps, tiles and scripts fit together.', '/vault/', 'Explore the Vault')}
       ${card('Make games together', 'Ask a question, share your progress or invite someone to playtest your game.', '/community/', 'Meet the community')}
     </div>
@@ -187,7 +189,7 @@ const pages = new Map([
   ['/download/', layout('Get the Toolkit', '/download/', `
     ${intro('Get the Toolkit', 'TK Reawakened is in development. There are no published releases or installers yet, and the game editor is not available.')}
     <div class="shelves">
-      ${card('Try the browser preview', 'Explore the Village Demo on a computer with a keyboard. No installation is needed.', '/games/village/', 'Open the Village Demo')}
+      ${card('Try the browser preview', 'Play BASIC DEMO! on a computer with a keyboard. No installation is needed.', '/games/basic-demo/', 'Play BASIC DEMO!')}
       ${card('Build the desktop player', 'For contributors: build the player from source using the project’s pinned tools.', '/docs/preview/desktop-player/', 'Read the desktop setup guide')}
       ${card('Check release availability', 'The official GitHub releases page will list releases and their notes when published.', downloads, 'View GitHub releases')}
     </div>
@@ -223,8 +225,8 @@ const pages = new Map([
   ['/games/', layout('Games', '/games/', `
     ${intro('Games', 'Play an authored example or discover the games preserved from the original RPG Toolkit community.')}
     <article class="feature-panel">
-      <img src="/assets/authored-village.png" width="960" height="550" alt="The player character on the authored village board">
-      <div><p class="eyebrow">Playable example</p><h2>Village Demo</h2><p>Visit a small map built to demonstrate the Toolkit project formats.</p><a class="button primary" href="/games/village/">Open the Village Demo</a></div>
+      <img src="/assets/basic-demo-title.jpg" width="640" height="480" alt="The BASIC DEMO! title screen: chrome lettering inside a rainbow border, with New Game, Continue, Settings and Quit buttons">
+      <div><p class="eyebrow">Playable · Early preview</p><h2>BASIC DEMO!</h2><p>A small adventure that runs in your browser. It needs a keyboard.</p><a class="button primary" href="/games/basic-demo/">Open BASIC DEMO!</a></div>
     </article>
     <section class="section-stack">
       <h2>From the archive</h2>
@@ -233,12 +235,12 @@ const pages = new Map([
       </div>
       <p><a class="text-link" href="/archive/">Explore the full archive <span aria-hidden="true">→</span></a></p>
     </section>`)],
-  ['/games/village/', layout('Village Demo', '/games/', `
+  ['/games/basic-demo/', layout('BASIC DEMO!', '/games/', `
     <nav class="back" aria-label="Games navigation"><a href="/games/">← All games</a></nav>
-    ${intro('Village Demo', 'An authored TK Reawakened example built to show how a village board and its assets work together.')}
-    <figure class="game-shot"><img src="/assets/authored-village.png" width="960" height="550" alt="The Village Demo running in the TK Reawakened browser player"><figcaption>TK Reawakened authored example</figcaption></figure>
-    <div class="actions"><a class="button primary" href="${runner}">Play in browser</a><a class="button secondary" href="/docs/preview/first-game/">Read the first-game guide</a></div>
-    <p class="status-note">The preview currently needs a keyboard: press <kbd>Space</kbd> at the welcome screen, then use the arrow keys to move.</p>`)],
+    ${intro('BASIC DEMO!', 'A small TK Reawakened adventure, made to show the player and the Toolkit project formats working together.')}
+    <figure class="game-shot"><img src="/assets/basic-demo-title.jpg" width="640" height="480" alt="The BASIC DEMO! title screen: chrome lettering inside a rainbow border, with New Game, Continue, Settings and Quit buttons"><figcaption>BASIC DEMO! title screen</figcaption></figure>
+    <div class="actions"><a class="button primary play-demo" href="${demo}">Play the Demo <span class="badge">Early preview</span></a><a class="button secondary" href="/docs/preview/first-game/">Read the first-game guide</a></div>
+    <p class="status-note">Early preview: it may change or break as the project moves forward, and saves may stop working while the game is in development. It opens full-window and needs a keyboard; phones and tablets have not been tested. Click or press a key to start, then use the on-screen menu.</p>`)],
   ['/vault/', layout('The Vault', '/vault/', `
     ${intro('The Vault', 'Find examples and resources you can use to learn how Toolkit projects are made.')}
     <article class="feature-panel">
@@ -268,7 +270,8 @@ const pages = new Map([
     ${intro('Credits', 'Sources for the artwork, examples and software used on this site.')}
     <ul class="guide-list">
       <li><h2>Brand and concept artwork</h2><p>The TK Reawakened sword and wordmark come from the project’s design prototype. The home page village illustration is concept artwork from that prototype.</p></li>
-      <li><h2>Village Demo</h2><p>The playable example and its screenshots use the project-owned example at product revision <code>${revision.slice(0, 7)}</code>.</p><a href="${exampleNotes}">Read about the authored example</a></li>
+      <li><h2>BASIC DEMO!</h2><p>The title picture, title animation and title music were made by Jensen Chappell with his own AI tooling and are dedicated to the public domain under CC0 1.0. The screenshot on the games page is a frame of the playable demo. The rest of the game is project-owned content under the product’s MIT licence.</p><a href="${product}/blob/main/docs/design/basic-demo/title-contract.md">Read about the title and its sources</a></li>
+      <li><h2>Village Demo example project</h2><p>The playable example and its screenshots use the project-owned example at product revision <code>${revision.slice(0, 7)}</code>.</p><a href="${exampleNotes}">Read about the authored example</a></li>
       <li><h2>Historical game records</h2><p>Game titles and author credits come from Ludothèque and the TK Corpus. The archive retains each work’s provenance.</p><a href="/archive/">Explore the archive sources</a></li>
       <li><h2>Software</h2><a href="/notices/preact-MIT.txt">Preact MIT license</a></li>
     </ul>`)],
